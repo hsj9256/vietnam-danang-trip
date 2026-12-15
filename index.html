@@ -4,7 +4,7 @@ html
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>베트남 다낭 여행 준비 꿀팁</title>
+    <title>나만의 베트남 다낭 여행 가이드</title>
     <style>
         body {
             font-family: 'Malgun Gothic', sans-serif;
@@ -60,38 +60,90 @@ html
         .btn:hover {
             background-color: #023e8a;
         }
+        /* 환율 계산기 스타일 */
+        .calc-box {
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        input[type="number"] {
+            flex: 1;
+            padding: 10px;
+            font-size: 1.1rem;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+        }
+        .result-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0077b6;
+            margin: 0;
+        }
+        .tip-text {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 8px;
+        }
     </style>
 </head>
 <body>
-    <h1>✈️ 다낭 여행 준비 꿀팁</h1>
+    <h1>🌴 나만의 다낭 여행 가이드</h1>
 
+    <!-- 1. 간단 환율 계산기 -->
     <div class="card">
-        <h2>■ 필수 여행정보</h2>
-        <ul>
-            <li><strong>비자:</strong> 45일 무비자 체류 가능</li>
-            <li><strong>시차:</strong> 한국보다 2시간 느림 (한국 오전 9시 → 다낭 오전 7시)</li>
-            <li><strong>화폐/환율:</strong> 베트남 동(VND) 사용 (100VND ≈ 5.10원)</li>
-            <li><strong>전압:</strong> 220V (한국 전자제품 및 플러그 그대로 사용 가능)</li>
-        </ul>
-        <div class="btn-group">
-            <a href="https://naver.com" target="_blank" class="btn">네이버 다낭 여행정보 보기</a>
+        <h2>💱 베트남 동(VND) 간단 환율 계산기</h2>
+        <div class="calc-box">
+            <div class="input-group">
+                <input type="number" id="vndInput" placeholder="예: 100000" oninput="calculateKRW()">
+                <strong>동 (VND)</strong>
+            </div>
+            <p class="result-text">약 <span id="krwResult">0</span> 원 (KRW)</p>
+            <p class="tip-text">💡 현지 꿀팁: 베트남 동 가격에서 <strong>'0을 하나 빼고 나누기 2'</strong>를 하면 대략적인 한국 원화 금액이 됩니다. (기준: 100동 ≈ 5.5원)</p>
         </div>
     </div>
 
+    <!-- 2. 필수 여행 상식 -->
     <div class="card">
-        <h2>■ 날씨 및 옷차림</h2>
+        <h2>✈️ 다낭 기초 여행 정보</h2>
         <ul>
-            <li>다낭은 연중 고온다습한 날씨입니다.</li>
-            <li><strong>우기:</strong> 6월 ~ 12월 / <strong>건기:</strong> 1월 ~ 5월</li>
-            <li>가벼운 여름옷 위주로 준비해 주세요.</li>
-            <li>자외선이 강하므로 선크림, 모자, 선글라스 준비를 권장합니다.</li>
-            <li>우기 시즌에는 접이식 우산을 준비하시면 편리합니다.</li>
-            <li>9~10월은 태풍 영향 가능성이 있어 우천 대비를 권장합니다.</li>
+            <li><strong>입국 및 비자:</strong> 대한민국 여권 소지 시 최대 45일까지 비자 없이 체류할 수 있습니다.</li>
+            <li><strong>현지 시차:</strong> 한국보다 2시간 느립니다. (한국이 낮 12시일 때 다낭은 오전 10시)</li>
+            <li><strong>전기 및 전압:</strong> 한국과 동일한 220V를 사용하므로 별도의 변환 어댑터(돼지코)가 필요 없습니다.</li>
+            <li><strong>통화 단위:</strong> 베트남 동(VND)을 사용하며, 고액권(50만 동, 20만 동)과 소액권(2만 동, 1만 동) 색상이 비슷해 결제 시 주의가 필요합니다.</li>
         </ul>
         <div class="btn-group">
-            <a href="https://weather.go.kr" target="_blank" class="btn">기상청 다낭 날씨 확인</a>
-            <a href="https://google.com" target="_blank" class="btn">기온별 옷차림 표 보기</a>
+            <a href="https://naver.com" target="_blank" class="btn">네이버 다낭 여행정보</a>
         </div>
     </div>
+
+    <!-- 3. 날씨 및 옷차림 가이드 -->
+    <div class="card">
+        <h2>☀️ 날씨 특징 및 옷차림 팁</h2>
+        <ul>
+            <li><strong>계절 구분:</strong> 1월~5월은 맑고 여행하기 좋은 <strong>건기</strong>, 6월~12월은 스콜성 비가 자주 내리는 <strong>우기</strong>입니다.</li>
+            <li><strong>추천 옷차림:</strong> 일 년 내내 덥고 습한 날씨이므로 통풍이 잘되는 반팔, 반바지, 원피스 등 가벼운 여름옷을 챙겨주세요.</li>
+            <li><strong>필수 휴대품:</strong> 햇볕이 강하므로 선글라스, 모자, 자외선 차단제를 꼭 준비하고, 실내 냉방이 강한 편이라 얇은 긴팔 겉옷 하나쯤 챙기면 유용합니다.</li>
+            <li><strong>우천 대비:</strong> 우기(특히 태풍 영향이 있을 수 있는 9~10월)에는 휴대용 접이식 우산이나 우비를 준비하는 것이 좋습니다.</li>
+        </ul>
+        <div class="btn-group">
+            <a href="https://weather.go.kr" target="_blank" class="btn">기상청 다낭 날씨 보기</a>
+        </div>
+    </div>
+
+    <script>
+        function calculateKRW() {
+            const vnd = document.getElementById('vndInput').value;
+            // 100 VND = 약 5.5 KRW 기준으로 계산 (0.055 곱하기)
+            const krw = Math.round(vnd * 0.055);
+            document.getElementById('krwResult').innerText = krw.toLocaleString();
+        }
+    </script>
 </body>
 </html>
